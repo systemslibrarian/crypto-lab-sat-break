@@ -7,6 +7,7 @@ import { getSbox } from './crypto/sbox.ts';
 import type { Pair } from './cnf/encode.ts';
 import type { Query, SatMessage } from './sat/protocol.ts';
 import { isCurrentJob } from './sat/jobs.ts';
+import { mountSatBreakChallenge } from './student-challenge.ts';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('Missing app mount');
@@ -17,7 +18,8 @@ app.innerHTML = `
     <p class="cl-hero-desc">Turn a small cipher into clauses, ask a real SAT solver for keys, and check what those keys actually explain.</p></div>
     <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">A solver can find a key that fits every example you gave it. Whether that key is unique, works on unseen messages, or equals the original key takes separate evidence.</p></aside>
   </header>
-  <nav class="chapter-nav" aria-label="Lab steps"><a href="#experiment">01 Experiment</a><a href="#encoding">02 Encode</a><a href="#solve">03 Solve</a><a href="#evidence">04 Verify</a><a href="#measure">05 Measure</a></nav>
+  <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+  <nav class="chapter-nav" aria-label="Lab steps"><a href="#experiment">01 Experiment</a><a href="#encoding">02 Encode</a><a href="#solve">03 Solve</a><a href="#evidence">04 Verify</a><a href="#measure">05 Measure</a><a href="#challenge">06 Challenge</a></nav>
   <section class="intro panel"><h2>What a SAT answer means</h2><p>A <strong>variable</strong> is one Boolean wire. A <strong>literal</strong> is a wire or its negation. A <strong>clause</strong> is an OR of literals; <strong>CNF</strong> is an AND of clauses. <strong>SAT</strong> means an assignment satisfies them all. <strong>UNSAT</strong> means no assignment does.</p><p class="scope">This is a teaching cipher with an 8-bit block and a 16-bit key. Exhaustive search is practical at this size. These results do not establish a practical attack on AES or another modern cipher.</p></section>
   <aside class="challenge panel" aria-labelledby="challenge-title"><span class="step">A SHORT PATH THROUGH THE LAB</span><h2 id="challenge-title">Can one message identify a key?</h2><ol>
     <li><strong>Count:</strong> With the four-round example and one observed pair, run the exhaustive scan. Is the original key the only fit?</li>
@@ -419,3 +421,23 @@ byId('benchmark-task').addEventListener('change',()=>{
 byId('benchmark').addEventListener('click',()=>{void benchmark();});
 resetQuery('Ready. The formula contains only observed pairs.');
 trace();
+
+// The Challenge and the reading list stand outside <main>, after every exhibit, so the footer
+// moves out of <main> too and follows them as the page's last block.
+const footer = document.querySelector('main > .scripture-footer');
+const lastBlock = document.getElementById('further-reading') ?? document.getElementById('challenge');
+if (footer && lastBlock) lastBlock.after(footer);
+
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountSatBreakChallenge(challenge);
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openChallengeLinks = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    } else if (location.hash !== '#challenge') return;
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openChallengeLinks();
+  window.addEventListener('hashchange', openChallengeLinks);
+}

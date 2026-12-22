@@ -5,3 +5,4 @@ playwright-report/
 chat.md
 .solver-src/
 .solver-build/
+__pycache__/

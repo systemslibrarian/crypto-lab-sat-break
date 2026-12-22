@@ -1,0 +1,340 @@
+{
+  "recordedAt": "2026-12-22T16:59:35.998Z",
+  "testFile": "src/challenge/key-recovery.test.ts",
+  "sourceSha256": "d593a69ae8cf77d30617eb893acf1dbab13b9959130971ce771aaffafa495942",
+  "baselineArtifactSha256": "417a50489627e2e0bbc88218d44f82d2568012c23d61e8f81424c494d1a5f75a",
+  "restoredArtifactSha256": "417a50489627e2e0bbc88218d44f82d2568012c23d61e8f81424c494d1a5f75a",
+  "mutations": [
+    {
+      "name": "one observed pair is enough",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "d46954ce7f95e39ed26a5bf0b6c82f4e1c4dcb61529babc28c995095a5fc9147",
+      "failedTest": "needs a key that fits the observed pairs and the withheld pairs, each on its own"
+    },
+    {
+      "name": "the withheld pairs are never checked",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "a9553ed717ca902fb99afa071b8b6ac344b7d03e89cd6b2788bec3f0d5c2d905",
+      "failedTest": "needs a key that fits the observed pairs and the withheld pairs, each on its own"
+    },
+    {
+      "name": "seven withheld pairs are enough",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "7fe89f74f82bfd91980e2b84ede68ee0c97415657f72b0493e6d848dbf1e5848",
+      "failedTest": "needs a key that fits the observed pairs and the withheld pairs, each on its own"
+    },
+    {
+      "name": "the observed pairs are dropped from the win",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "11ecc8320e685bd307ba81d0bea8120c74de6d7d6dbd470105c62d96fd7cdd32",
+      "failedTest": "needs a key that fits the observed pairs and the withheld pairs, each on its own"
+    },
+    {
+      "name": "the withheld pairs are dropped from the win",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "2dd5d99ad0e9a5301314a2fc2bee0799d61a0f4128acb8d4fa0c6941b8bd6df6",
+      "failedTest": "needs a key that fits the observed pairs and the withheld pairs, each on its own"
+    },
+    {
+      "name": "the game judges three rounds",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "f2ff3b3aac0cb3b12c0d57b29a02d03c6ec22287943ed3861fce57f3f034ae67",
+      "failedTest": "reproduces the independent fixture: the pairs, the two fitting keys and every check"
+    },
+    {
+      "name": "the evidence has one observed pair",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "17c08042b42e7540c11dadf2ebb48aabc668e1f65e12023e988e25ba84d32b00",
+      "failedTest": "reproduces the independent fixture: the pairs, the two fitting keys and every check"
+    },
+    {
+      "name": "check() reports the observed count twice",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "f0a69bdca0cd0cb28491598d814a57f0965e6a767a7241c2ad4ad729487181a0",
+      "failedTest": "reproduces the independent fixture: the pairs, the two fitting keys and every check"
+    },
+    {
+      "name": "three observed pairs",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "4915c081d575fb6f4e723ecfac481c38a40fb29613dbe1c4ad5341f0b158bfab",
+      "failedTest": "pins the game constants, the variable numbers and the two oracle methods"
+    },
+    {
+      "name": "seven withheld pairs",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "4543a71026af71781495e698844def03702691b80a62728e9b8285134c67011d",
+      "failedTest": "pins the game constants, the variable numbers and the two oracle methods"
+    },
+    {
+      "name": "every copy shares all variables",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "56845d4e3e5798e8b62e94072d987da7eac9e42734c0610d4e9c773beed25d83",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "the program’s own variables are not counted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "c329850f733988c37c4eca3ee491d0d1b74ff6842388ba6f38d861a010a2fe2c",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "the plaintext bits are left out",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "87a5f6e3e1f888a5f14b3124a47780ccb306f31e18b34f4364cf907117a0bb07",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "the ciphertext bits are flipped",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "29bbe00f8a7f5e03052dc2cde4fc37efa2c816b90941569534e4f2d34bcc1dae",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "the variable count leaves the copies out",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "138345eee29b2c633c3ba80e01d8618fe024d8a05daaf9c3ed66ee1b3949f229",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "blocked keys never reach the solver",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "ff399b8d12d0021e197731f40e501b66aa6a13ba3a7797e363e79f61b96ed4dd",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "the solver has no conflict limit",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "f3015ec35a94b6b62f29ef2a5a311f361b7ff751ce6ae830aad9f98be803f27b",
+      "failedTest": "copies the clauses once per observed pair, adds that pair’s bits and passes the blocked keys on"
+    },
+    {
+      "name": "a smaller conflict limit than the page says",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "caa75b10f89e48004baa26340786a8aec6e6caf750062c0d75887f3b662fd29e",
+      "failedTest": "pins the game constants, the variable numbers and the two oracle methods"
+    },
+    {
+      "name": "solve() hands out keys that fail the observed pairs",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "be5c7e93b004a3e53a155df1983a93b802125004a2c87ca6b35d5f30446c9e08",
+      "failedTest": "hands out only keys that fit the observed pairs, so no clause can read the hidden bits"
+    },
+    {
+      "name": "solve() hands out keys that fit one observed pair",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "e474cca72666b434a642145d0872ade04a7110e6e0d1659e46b5f33b6b4531df",
+      "failedTest": "hands out only keys that fit the observed pairs, so no clause can read the hidden bits"
+    },
+    {
+      "name": "solve() hides that a key fails the withheld pairs",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "f063ccfba2b97f8ff5012287312654716097e51e8d0636bfb5042797bb7eca11",
+      "failedTest": "hands out only keys that fit the observed pairs, so no clause can read the hidden bits"
+    },
+    {
+      "name": "keys kept back are not counted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "3011c499f98f06f26a31975661988b73236f772dbaa0809a508f275803a10150",
+      "failedTest": "keeps a record of each finished game and stops its solver at the end"
+    },
+    {
+      "name": "wrong clauses are never reported as contradictory",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "b47bd50c36345717d812f7b237fe02a9d720804d80962624ba40ed7948965e8c",
+      "failedTest": "says after the game why the solver had no key for the program"
+    },
+    {
+      "name": "leaving out every fitting key counts as a wrong clause",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "3dfd018c91b6a35f3f82b1be42934fa97585df340812e816aa137dcc34295e25",
+      "failedTest": "says after the game why the solver had no key for the program"
+    },
+    {
+      "name": "a key that was kept back is not explained",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "677b9a325e03e8eb2a8127f17cf7179cd388efec8e504d5097770c79392b694d",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "0be2281bd54b98c07c599d18a3638eadbdce94724efe250c82cc1f08abb34a91",
+      "failedTest": "draws a new key and new plaintexts for every game"
+    },
+    {
+      "name": "every game has the same plaintexts",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "8245f38525636cfa1051db2670647a834e5ca2c37b579eb8f9f4cf09d09a58fe",
+      "failedTest": "draws a new key and new plaintexts for every game"
+    },
+    {
+      "name": "one call more than the page says",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "06837d377ab49b77e70a1d6d95248df76c5b23421548e7828be830c1fae89ce2",
+      "failedTest": "pins the game constants, the variable numbers and the two oracle methods"
+    },
+    {
+      "name": "the budget is not enforced",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "a74212cf9a60f8c2683ae62ab85a8458ee21c89ca4df6825eae5bffe2a10cb25",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "solve() is free",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "2340aed2e03bcad2fdd04dc18db296479ee432a3f078e6b3ec6b2d33528fb74e",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "check() is free",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "7f04b35db0feb66b62d9fb8a1d68f3b32614c974aa1a866938991a78213fd562",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "the two arguments are not checked",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "8ea0efbb1df3912701c07e8265e5c892e08e2901bb921d701b50fb8668a76aa8",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "more clauses than the page says",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "2fdbab9692ec1dd264b93e8fa18b68860da411211c64b7b2b3d79d4724a8a0f0",
+      "failedTest": "pins the game constants, the variable numbers and the two oracle methods"
+    },
+    {
+      "name": "one clause too many is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "d0353962a49477c762b766b1bddf353ef410684161433583f338e87f7eda1159",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "a clause may be a number",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "9939413e39b957086cb8c567f52d86b5ce1083b5aa995b692b49bb1c5adbea84",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "an empty clause is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "a903c2cbb5545dc7df96d7f802619d39ca92487100deffdabc298bfbf90e58fb",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "literal 0 is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "4656a05dfbff92cc90bf343e9c7ec8744182251c21f2abee72209a67d55d85b1",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "fractions are accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "605f654b034f1703696defa79538bcb2dfca24e5fcd7998a64c80de6cb94d2f2",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "one variable beyond the limit is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "d7deb77d5861893828abdb982c16b5491b038f50611404eec6a08cf8d2552088",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "one blocked key too many is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "0e2180d990ac0eb6175ea4560288aa1aaaf79ac303cef2bf492ea89fd502b559",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "blocked keys out of range are accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "3d734f472971cf21cdd1fa69b0f0c636bb4d83abb6e46053a91a27ae58555145",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "the same blocked key twice is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "6d7305907b78a4f99e60609c3d43e59ccfb49e6dbc7703a611801a5b795bb515",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "check() takes any number",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "bd0dc4fb28c1b42e355e5eb0cbbf1e40acd2c9ea7caad42dc0910fdc2059081a",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "key 65536 is accepted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "288b23d7c2a27e55ac9fa9d544f1539da12faa9ce35ec768bdff4a40c932bb46",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "True counts as key 1",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "4157c25ba586703f83ecd61b2187275e5d6a1734d46520d48f789dd47c187604",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "hex text is read as a key",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "a9ccd25f58edda7e4d970d406e9a94e097e9a7f956b7d2006ac101cb8d648e57",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "a solver that gives up returns None",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "c2db8a3e585af6664b3b6a512ba3e2d49085cfd5d217bf1fe8b90e4b1083f07e",
+      "failedTest": "stops the game on wrong arguments, wrong answers, too many calls and a solver that gives up"
+    },
+    {
+      "name": "the failed condition is named wrongly",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "9a493336069b02d351f28b544b272bb0010f05965ec1f595775b02aabc418b79",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "an equal key is never told apart",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "430b39378e78465f7c458166bfcd6fedb4bc33fb5e0edd9e5e7f8ec9aeb0ba2d",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "the detail counts the wrong pairs",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "f68597f9eb40d40d65bc9e16a344bffc7481cd6ef285a129d0ccf0e66bb6b193",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "keys are shown in lower case",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "aaba298f235a8a243add4b695be655ef19e9f6d98c3cdf90a440cea4b581b5ae",
+      "failedTest": "explains every outcome in plain words"
+    },
+    {
+      "name": "solver calls are not counted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "00d6045e6f619a085b635b4c8d0d0e84a86f35ccd7797978648e92b699406acb",
+      "failedTest": "keeps a record of each finished game and stops its solver at the end"
+    },
+    {
+      "name": "check calls are not counted",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "39cdc8a80166bedafa9c6817fab9e02f55a191bf43a04170796fb26de5833be7",
+      "failedTest": "keeps a record of each finished game and stops its solver at the end"
+    },
+    {
+      "name": "the record names the returned key as the game key",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "9b5f09035aa6a0e38c87888cddd83336de06ef69dd3d3c516be43865c1830195",
+      "failedTest": "keeps a record of each finished game and stops its solver at the end"
+    },
+    {
+      "name": "the solver keeps running after the game",
+      "file": "src/challenge/key-recovery.ts",
+      "artifactSha256": "6ed0e7c30251b9d95210cb03df6d070df6e032cbf32460fea66cbb3ea78156c4",
+      "failedTest": "keeps a record of each finished game and stops its solver at the end"
+    }
+  ],
+  "allKilled": true
+}

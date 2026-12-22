@@ -6,7 +6,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   projects: [
-    { name: 'claims', testMatch: /claims\.spec\.ts/ },
+    { name: 'claims', testMatch: /(claims|challenge)\.spec\.ts/ },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
   ],
   use: { baseURL: 'http://localhost:4216/crypto-lab-sat-break/', colorScheme: 'dark' },

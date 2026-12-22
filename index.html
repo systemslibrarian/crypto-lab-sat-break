@@ -150,6 +150,21 @@
   })();
 </script>
     <div id="app"></div>
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>Papers on the attack, the cipher’s S-box and the solver used in this lab.</p>
+    <ul>
+      <li><strong>SAT solvers on a real block cipher.</strong> Nicolas T. Courtois, Gregory V. Bard. Algebraic Cryptanalysis of the Data Encryption Standard. Cryptography and Coding 2007, LNCS, pp. 152–169, 2007. <a href="https://doi.org/10.1007/978-3-540-77272-9_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-77272-9_10</a>. Reduced-round DES written as equations and attacked with algebraic tools, SAT solvers among them; one of the attacks needs a single known plaintext. An open copy is ePrint 2006/402.</li>
+      <li><strong>Source of the S-box.</strong> Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. <a href="https://doi.org/10.1080/0161-110291890885" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-110291890885</a>. The tutorial’s cipher has a 16-bit block. This lab takes its 4-bit S-box and applies it to both halves of an 8-bit block.</li>
+      <li><strong>Solvers built for cryptanalysis.</strong> Saeed Nejati, Vijay Ganesh. CDCL(Crypto) SAT Solvers for Cryptanalysis. arXiv:2005.13415, 2020. <a href="https://doi.org/10.48550/arXiv.2005.13415" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2005.13415</a>. A different approach from this lab’s general solver: the code of the SAT solver itself is extended with knowledge about the cryptographic function under attack. The examples in the paper are hash functions.</li>
+      <li><strong>The solver in this lab.</strong> Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, Florian Pollitt. CaDiCaL 2.0. Computer Aided Verification (CAV 2024), LNCS 14681, pp. 133–152, 2024. <a href="https://doi.org/10.1007/978-3-031-65627-9_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-65627-9_7</a>. The tool paper that the CaDiCaL project asks users to cite. This lab runs CaDiCaL, built to WebAssembly from the pinned revision c607304, in a browser worker.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
