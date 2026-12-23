@@ -155,16 +155,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Papers on the attack, the cipher’s S-box and the solver used in this lab.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Origin of logical cryptanalysis.</strong> Fabio Massacci, Laura Marraro. Logical Cryptanalysis as a SAT Problem. Journal of Automated Reasoning 24(1–2), pp. 165–203, 2000. <a href="https://doi.org/10.1023/A:1006326723002" target="_blank" rel="noopener noreferrer">doi:10.1023/A:1006326723002</a>. The paper that named the approach this lab takes: a cipher, here the Data Encryption Standard, is encoded as a SAT problem for SAT solvers to solve. Exhibits 02 and 03 and the Challenge do the same with the toy cipher.</li>
       <li><strong>SAT solvers on a real block cipher.</strong> Nicolas T. Courtois, Gregory V. Bard. Algebraic Cryptanalysis of the Data Encryption Standard. Cryptography and Coding 2007, LNCS, pp. 152–169, 2007. <a href="https://doi.org/10.1007/978-3-540-77272-9_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-77272-9_10</a>. Reduced-round DES written as equations and attacked with algebraic tools, SAT solvers among them; one of the attacks needs a single known plaintext. An open copy is ePrint 2006/402.</li>
+      <li><strong>Key recovery from two known plaintexts.</strong> Marek Bielik, Martin Jureček, Olha Jurečková, Róbert Lórencz. Yet Another Algebraic Cryptanalysis of Small Scale Variants of AES. Proceedings of the 19th International Conference on Security and Cryptography, pp. 415–427, 2022. <a href="https://doi.org/10.5220/0011327900003283" target="_blank" rel="noopener noreferrer">doi:10.5220/0011327900003283</a>. Small-scale variants of AES are written as equations in the key bits alone. One attack recovers the key of one round of AES-128 from two known plaintexts and their ciphertexts, and the paper compares Gröbner bases with a SAT solver. The Challenge also gives the solver two observed pairs.</li>
+      <li><strong>How many pairs identify a key.</strong> Claude E. Shannon. Communication Theory of Secrecy Systems. Bell System Technical Journal 28(4), pp. 656–715, 1949. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. The paper that founded the mathematical theory of secrecy systems. Its random-cipher model and unicity distance ask how much material an attacker needs before only one key fits; the lab’s four-round example counts the same thing with known pairs: 262 keys fit one pair, 2 fit two and 1 fits three.</li>
       <li><strong>Source of the S-box.</strong> Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. <a href="https://doi.org/10.1080/0161-110291890885" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-110291890885</a>. The tutorial’s cipher has a 16-bit block. This lab takes its 4-bit S-box and applies it to both halves of an 8-bit block.</li>
+      <li><strong>XOR reasoning inside the solver.</strong> Mate Soos, Karsten Nohl, Claude Castelluccia. Extending SAT Solvers to Cryptographic Problems. Theory and Applications of Satisfiability Testing – SAT 2009, LNCS 5584, pp. 244–257, 2009. <a href="https://doi.org/10.1007/978-3-642-02777-2_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-02777-2_24</a>. Cipher formulas hold many XOR constraints, which plain CNF spells out clause by clause; this paper handles them inside the solver with Gaussian elimination. This lab’s build leaves that out, so each two-input XOR gate costs four clauses (Exhibit 02).</li>
       <li><strong>Solvers built for cryptanalysis.</strong> Saeed Nejati, Vijay Ganesh. CDCL(Crypto) SAT Solvers for Cryptanalysis. arXiv:2005.13415, 2020. <a href="https://doi.org/10.48550/arXiv.2005.13415" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2005.13415</a>. A different approach from this lab’s general solver: the code of the SAT solver itself is extended with knowledge about the cryptographic function under attack. The examples in the paper are hash functions.</li>
       <li><strong>The solver in this lab.</strong> Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, Florian Pollitt. CaDiCaL 2.0. Computer Aided Verification (CAV 2024), LNCS 14681, pp. 133–152, 2024. <a href="https://doi.org/10.1007/978-3-031-65627-9_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-65627-9_7</a>. The tool paper that the CaDiCaL project asks users to cite. This lab runs CaDiCaL, built to WebAssembly from the pinned revision c607304, in a browser worker.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-return-path/">Return Path</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-matsui-line/">Matsui Line</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/">Feistel Forge</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -62,13 +62,6 @@ npm run dev
 
 The pinned WASM artifacts are checked in. To reproduce them with Emscripten, run `bash solver/build.sh`; see [solver provenance](docs/solver-build.md). For a production build, run `npm run build` then `npm run preview -- --port 4216 --strictPort` and visit `/crypto-lab-sat-break/` under the preview origin.
 
-## Related Demos
-
-- [Biham Lens](https://github.com/systemslibrarian/crypto-lab-biham-lens) attacks the four-round target with differential cryptanalysis.
-- [Return Path](https://github.com/systemslibrarian/crypto-lab-return-path) supplies the one-to-six-round target semantics and studies impossible differentials and boomerangs.
-- [Matsui Line](https://github.com/systemslibrarian/crypto-lab-matsui-line) studies linear cryptanalysis on a related toy SPN.
-- [Feistel Forge](https://github.com/systemslibrarian/crypto-lab-feistel-forge) explores candidate keys and additional evidence on a different target.
-
 ## Build & Verify
 
 `npm test` runs the 16 Python kit tests and then the cipher and CNF unit suite (76 Vitest tests, 11 of them for the Challenge game), including all 16 fixed four-round known-answer vectors, a separately written compatibility reference, gate truth tables, count formulas, and public-query isolation. `npm run test:claims` drives the real WASM adapter through the built page and runs the 16 Challenge browser tests in `e2e/challenge.spec.ts`. `npm run test:a11y` runs axe and painted contrast checks at desktop and phone width through the actual teaching states, including a finished and a failed Challenge run. The deploy workflow blocks publication until all three suites and the build pass. `npm run test:challenge-mutations` applies 55 deliberate mistakes to the Challenge game and requires the named test to fail for each; the result is in `mutation-evidence-challenge.json`. The exact executed counts belong in the completion report, not a hard-coded promise here.
@@ -83,14 +76,31 @@ Measurements are local to the selected browser, fixture, rounds, pair count, and
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Origin of logical cryptanalysis.** Fabio Massacci, Laura Marraro. Logical Cryptanalysis as a SAT Problem. Journal of Automated Reasoning 24(1–2), pp. 165–203, 2000. [doi:10.1023/A:1006326723002](https://doi.org/10.1023/A:1006326723002). The paper that named the approach this lab takes: a cipher, here the Data Encryption Standard, is encoded as a SAT problem for SAT solvers to solve. Exhibits 02 and 03 and the Challenge do the same with the toy cipher.
 - **SAT solvers on a real block cipher.** Nicolas T. Courtois, Gregory V. Bard. Algebraic Cryptanalysis of the Data Encryption Standard. Cryptography and Coding 2007, LNCS, pp. 152–169, 2007. [doi:10.1007/978-3-540-77272-9_10](https://doi.org/10.1007/978-3-540-77272-9_10). Reduced-round DES written as equations and attacked with algebraic tools, SAT solvers among them; one of the attacks needs a single known plaintext. An open copy is ePrint 2006/402.
+- **Key recovery from two known plaintexts.** Marek Bielik, Martin Jureček, Olha Jurečková, Róbert Lórencz. Yet Another Algebraic Cryptanalysis of Small Scale Variants of AES. Proceedings of the 19th International Conference on Security and Cryptography, pp. 415–427, 2022. [doi:10.5220/0011327900003283](https://doi.org/10.5220/0011327900003283). Small-scale variants of AES are written as equations in the key bits alone. One attack recovers the key of one round of AES-128 from two known plaintexts and their ciphertexts, and the paper compares Gröbner bases with a SAT solver. The Challenge also gives the solver two observed pairs.
+- **How many pairs identify a key.** Claude E. Shannon. Communication Theory of Secrecy Systems. Bell System Technical Journal 28(4), pp. 656–715, 1949. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). The paper that founded the mathematical theory of secrecy systems. Its random-cipher model and unicity distance ask how much material an attacker needs before only one key fits; the lab’s four-round example counts the same thing with known pairs: 262 keys fit one pair, 2 fit two and 1 fits three.
 - **Source of the S-box.** Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. [doi:10.1080/0161-110291890885](https://doi.org/10.1080/0161-110291890885). The tutorial’s cipher has a 16-bit block. This lab takes its 4-bit S-box and applies it to both halves of an 8-bit block.
+- **XOR reasoning inside the solver.** Mate Soos, Karsten Nohl, Claude Castelluccia. Extending SAT Solvers to Cryptographic Problems. Theory and Applications of Satisfiability Testing – SAT 2009, LNCS 5584, pp. 244–257, 2009. [doi:10.1007/978-3-642-02777-2_24](https://doi.org/10.1007/978-3-642-02777-2_24). Cipher formulas hold many XOR constraints, which plain CNF spells out clause by clause; this paper handles them inside the solver with Gaussian elimination. This lab’s build leaves that out, so each two-input XOR gate costs four clauses (Exhibit 02).
 - **Solvers built for cryptanalysis.** Saeed Nejati, Vijay Ganesh. CDCL(Crypto) SAT Solvers for Cryptanalysis. arXiv:2005.13415, 2020. [doi:10.48550/arXiv.2005.13415](https://doi.org/10.48550/arXiv.2005.13415). A different approach from this lab’s general solver: the code of the SAT solver itself is extended with knowledge about the cryptographic function under attack. The examples in the paper are hash functions.
 - **The solver in this lab.** Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, Florian Pollitt. CaDiCaL 2.0. Computer Aided Verification (CAV 2024), LNCS 14681, pp. 133–152, 2024. [doi:10.1007/978-3-031-65627-9_7](https://doi.org/10.1007/978-3-031-65627-9_7). The tool paper that the CaDiCaL project asks users to cite. This lab runs CaDiCaL, built to WebAssembly from the pinned revision c607304, in a browser worker.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)
+- [Return Path](https://systemslibrarian.github.io/crypto-lab-return-path/)
+- [Matsui Line](https://systemslibrarian.github.io/crypto-lab-matsui-line/)
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 MIT licensed. CaDiCaL retains its [upstream MIT notice](solver/LICENSE.cadical).
 

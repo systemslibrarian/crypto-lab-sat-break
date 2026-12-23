@@ -1,0 +1,135 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row where the paper has one (a catalog row that holds an ePrint version gives the ePrint year). The papers added on 2026-12-23 (Massacci and Marraro 2000, Bielik et al. 2022, Shannon 1949, Soos, Nohl and Castelluccia 2009) were also checked against their OpenAlex abstracts where OpenAlex has one. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1023/A:1006326723002",
+      "title": "Logical Cryptanalysis as a SAT Problem",
+      "authors": [
+        "Fabio Massacci",
+        "Laura Marraro"
+      ],
+      "year": 2000,
+      "venue": "Journal of Automated Reasoning",
+      "pages": "165-203",
+      "catalogId": null,
+      "catalogSearchNote": "No Master Catalog row matches this DOI or title. OpenAlex has no abstract for it; the note stays at what the title and the OpenAlex record of the same authors (“Logical Cryptanalysis as a SAT Problem: the Encoding of the Data Encryption Standard”) state.",
+      "citation": "Fabio Massacci, Laura Marraro. Logical Cryptanalysis as a SAT Problem. Journal of Automated Reasoning 24(1–2), pp. 165–203, 2000.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1023/A:1006326723002"
+    },
+    {
+      "doi": "10.1007/978-3-540-77272-9_10",
+      "title": "Algebraic Cryptanalysis of the Data Encryption Standard",
+      "authors": [
+        "Nicolas T. Courtois",
+        "Gregory V. Bard"
+      ],
+      "year": 2007,
+      "venue": "Springer eBooks",
+      "pages": "152-169",
+      "catalogId": "EP2006-0402",
+      "catalogNote": "The catalog row EP2006-0402 is the IACR ePrint version (2006); the DOI is the published version (2007).",
+      "citation": "Nicolas T. Courtois, Gregory V. Bard. Algebraic Cryptanalysis of the Data Encryption Standard. Cryptography and Coding 2007, LNCS, pp. 152–169, 2007.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-77272-9_10"
+    },
+    {
+      "doi": "10.5220/0011327900003283",
+      "title": "Yet Another Algebraic Cryptanalysis of Small Scale Variants of AES",
+      "authors": [
+        "Marek Bielik",
+        "Martin Jureček",
+        "Olha Jurečková",
+        "Róbert Lórencz"
+      ],
+      "year": 2022,
+      "venue": "International Conference on Security and Cryptography",
+      "pages": "415-427",
+      "catalogId": "EP2022-0695",
+      "citation": "Marek Bielik, Martin Jureček, Olha Jurečková, Róbert Lórencz. Yet Another Algebraic Cryptanalysis of Small Scale Variants of AES. Proceedings of the 19th International Conference on Security and Cryptography, pp. 415–427, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.5220/0011327900003283"
+    },
+    {
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "title": "Communication Theory of Secrecy Systems",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1949,
+      "venue": "Bell System Technical Journal",
+      "pages": "656-715",
+      "catalogId": "TP021",
+      "abstractNote": "OpenAlex holds only the opening paragraph as the abstract.",
+      "citation": "Claude E. Shannon. Communication Theory of Secrecy Systems. Bell System Technical Journal 28(4), pp. 656–715, 1949.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1949.tb00928.x"
+    },
+    {
+      "doi": "10.1080/0161-110291890885",
+      "title": "A TUTORIAL ON LINEAR AND DIFFERENTIAL CRYPTANALYSIS",
+      "authors": [
+        "Howard M. Heys"
+      ],
+      "year": 2002,
+      "venue": "Cryptologia",
+      "pages": "189-221",
+      "catalogId": "CL18475",
+      "citation": "Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890885"
+    },
+    {
+      "doi": "10.1007/978-3-642-02777-2_24",
+      "title": "Extending SAT Solvers to Cryptographic Problems",
+      "authors": [
+        "Mate Soos",
+        "Karsten Nohl",
+        "Claude Castelluccia"
+      ],
+      "year": 2009,
+      "venue": "Lecture notes in computer science",
+      "pages": "244-257",
+      "catalogId": null,
+      "catalogSearchNote": "No Master Catalog row matches this DOI or title. OpenAlex has no abstract for it; the note follows the abstract of Mate Soos, Enhanced Gaussian Elimination in DPLL-based SAT Solvers (doi:10.29007/g7ss), which describes this paper and gives its LNCS volume and pages.",
+      "citation": "Mate Soos, Karsten Nohl, Claude Castelluccia. Extending SAT Solvers to Cryptographic Problems. Theory and Applications of Satisfiability Testing – SAT 2009, LNCS 5584, pp. 244–257, 2009.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-02777-2_24"
+    },
+    {
+      "doi": "10.48550/arXiv.2005.13415",
+      "title": "CDCL(Crypto) SAT Solvers for Cryptanalysis",
+      "authors": [
+        "Saeed Nejati",
+        "Vijay Ganesh"
+      ],
+      "year": 2020,
+      "venue": "arXiv",
+      "catalogId": "ARX-2005.13415v1",
+      "citation": "Saeed Nejati, Vijay Ganesh. CDCL(Crypto) SAT Solvers for Cryptanalysis. arXiv:2005.13415, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2005.13415"
+    },
+    {
+      "doi": "10.1007/978-3-031-65627-9_7",
+      "title": "CaDiCaL 2.0",
+      "authors": [
+        "Armin Biere",
+        "Tobias Faller",
+        "Katalin Fazekas",
+        "Mathias Fleury",
+        "Nils Froleyks",
+        "Florian Pollitt"
+      ],
+      "year": 2024,
+      "venue": "Lecture notes in computer science",
+      "pages": "133-152",
+      "catalogId": null,
+      "catalogSearchNote": "No Master Catalog row matches this DOI or title.",
+      "citation": "Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, Florian Pollitt. CaDiCaL 2.0. Computer Aided Verification (CAV 2024), LNCS 14681, pp. 133–152, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-65627-9_7"
+    }
+  ]
+}

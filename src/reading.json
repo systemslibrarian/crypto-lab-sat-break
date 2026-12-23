@@ -1,5 +1,13 @@
 [
   {
+    "label": "Origin of logical cryptanalysis",
+    "citation": "Fabio Massacci, Laura Marraro. Logical Cryptanalysis as a SAT Problem. Journal of Automated Reasoning 24(1–2), pp. 165–203, 2000.",
+    "doi": "10.1023/A:1006326723002",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that named the approach this lab takes: a cipher, here the Data Encryption Standard, is encoded as a SAT problem for SAT solvers to solve. Exhibits 02 and 03 and the Challenge do the same with the toy cipher."
+  },
+  {
     "label": "SAT solvers on a real block cipher",
     "citation": "Nicolas T. Courtois, Gregory V. Bard. Algebraic Cryptanalysis of the Data Encryption Standard. Cryptography and Coding 2007, LNCS, pp. 152–169, 2007.",
     "doi": "10.1007/978-3-540-77272-9_10",
@@ -8,12 +16,36 @@
     "note": "Reduced-round DES written as equations and attacked with algebraic tools, SAT solvers among them; one of the attacks needs a single known plaintext. An open copy is ePrint 2006/402."
   },
   {
+    "label": "Key recovery from two known plaintexts",
+    "citation": "Marek Bielik, Martin Jureček, Olha Jurečková, Róbert Lórencz. Yet Another Algebraic Cryptanalysis of Small Scale Variants of AES. Proceedings of the 19th International Conference on Security and Cryptography, pp. 415–427, 2022.",
+    "doi": "10.5220/0011327900003283",
+    "catalogId": "EP2022-0695",
+    "checkedUtc": "2026-12-23",
+    "note": "Small-scale variants of AES are written as equations in the key bits alone. One attack recovers the key of one round of AES-128 from two known plaintexts and their ciphertexts, and the paper compares Gröbner bases with a SAT solver. The Challenge also gives the solver two observed pairs."
+  },
+  {
+    "label": "How many pairs identify a key",
+    "citation": "Claude E. Shannon. Communication Theory of Secrecy Systems. Bell System Technical Journal 28(4), pp. 656–715, 1949.",
+    "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+    "catalogId": "TP021",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that founded the mathematical theory of secrecy systems. Its random-cipher model and unicity distance ask how much material an attacker needs before only one key fits; the lab’s four-round example counts the same thing with known pairs: 262 keys fit one pair, 2 fit two and 1 fits three."
+  },
+  {
     "label": "Source of the S-box",
     "citation": "Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002.",
     "doi": "10.1080/0161-110291890885",
     "catalogId": "CL18475",
     "checkedUtc": "2026-12-22",
     "note": "The tutorial’s cipher has a 16-bit block. This lab takes its 4-bit S-box and applies it to both halves of an 8-bit block."
+  },
+  {
+    "label": "XOR reasoning inside the solver",
+    "citation": "Mate Soos, Karsten Nohl, Claude Castelluccia. Extending SAT Solvers to Cryptographic Problems. Theory and Applications of Satisfiability Testing – SAT 2009, LNCS 5584, pp. 244–257, 2009.",
+    "doi": "10.1007/978-3-642-02777-2_24",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Cipher formulas hold many XOR constraints, which plain CNF spells out clause by clause; this paper handles them inside the solver with Gaussian elimination. This lab’s build leaves that out, so each two-input XOR gate costs four clauses (Exhibit 02)."
   },
   {
     "label": "Solvers built for cryptanalysis",

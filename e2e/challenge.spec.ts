@@ -12,7 +12,7 @@ const LAB = {
   level: 'Advanced',
   kit: 'sat-break-python-kit.zip',
   reading: '#further-reading',
-  readingItems: 4,
+  readingItems: 8,
   define: 'def recover(oracle) -> int:',
   /** Programs that break a rule of the game, and words the error must contain. */
   misuse: [
@@ -81,7 +81,7 @@ test.describe('SAT Break Challenge in this lab', () => {
       .toEqual(['app', 'challenge', 'further-reading', 'footer']);
     await expect(page.locator('footer.scripture-footer')).toHaveCount(1);
     await expect(page.locator('main footer')).toHaveCount(0);
-    await expect(page.locator('#further-reading li')).toHaveCount(4);
+    await expect(page.locator('#further-reading li')).toHaveCount(8);
   });
 
   test('the quick reference says that recover() returns a whole number', async ({ page }) => {
