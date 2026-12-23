@@ -1,11 +1,11 @@
 [
   {
-    "label": "Origin of logical cryptanalysis",
+    "label": "Logical cryptanalysis of DES",
     "citation": "Fabio Massacci, Laura Marraro. Logical Cryptanalysis as a SAT Problem. Journal of Automated Reasoning 24(1–2), pp. 165–203, 2000.",
     "doi": "10.1023/A:1006326723002",
     "catalogId": null,
     "checkedUtc": "2026-12-23",
-    "note": "The paper that named the approach this lab takes: a cipher, here the Data Encryption Standard, is encoded as a SAT problem for SAT solvers to solve. Exhibits 02 and 03 and the Challenge do the same with the toy cipher."
+    "note": "A cipher, here the Data Encryption Standard, encoded as a SAT problem for SAT solvers to solve, the approach the authors call logical cryptanalysis. Exhibits 02 and 03 and the Challenge do the same with the toy cipher."
   },
   {
     "label": "SAT solvers on a real block cipher",
@@ -29,7 +29,7 @@
     "doi": "10.1002/j.1538-7305.1949.tb00928.x",
     "catalogId": "TP021",
     "checkedUtc": "2026-12-23",
-    "note": "The paper that founded the mathematical theory of secrecy systems. Its random-cipher model and unicity distance ask how much material an attacker needs before only one key fits; the lab’s four-round example counts the same thing with known pairs: 262 keys fit one pair, 2 fit two and 1 fits three."
+    "note": "Develops a mathematical theory of secrecy systems. Its random-cipher model and unicity distance ask how much material an attacker needs before only one key fits; the lab’s four-round example counts the same thing with known pairs: 262 keys fit one pair, 2 fit two and 1 fits three."
   },
   {
     "label": "Source of the S-box",

@@ -61,7 +61,7 @@
       "venue": "Bell System Technical Journal",
       "pages": "656-715",
       "catalogId": "TP021",
-      "abstractNote": "OpenAlex holds only the opening paragraph as the abstract.",
+      "abstractNote": "OpenAlex holds only the opening paragraph as the abstract. The note's random-cipher model and unicity distance rest on the OpenAlex abstracts of two later papers: Martin E. Hellman, An extension of the Shannon theory approach to cryptography (doi:10.1109/tit.1977.1055709), which names Shannon's random cipher model, and An Introduction to Local Entropy and Local Unicity (doi:10.1109/isncc55209.2022.9851755), which says that unicity distance was introduced in this paper.",
       "citation": "Claude E. Shannon. Communication Theory of Secrecy Systems. Bell System Technical Journal 28(4), pp. 656–715, 1949.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1949.tb00928.x"
