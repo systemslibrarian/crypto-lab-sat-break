@@ -19,7 +19,14 @@ app.innerHTML = `
     <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">A solver can find a key that fits every example you gave it. Whether that key is unique, works on unseen messages, or equals the original key takes separate evidence.</p></aside>
   </header>
   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-  <nav class="chapter-nav" aria-label="Lab steps"><a href="#experiment">01 Experiment</a><a href="#encoding">02 Encode</a><a href="#solve">03 Solve</a><a href="#evidence">04 Verify</a><a href="#measure">05 Measure</a><a href="#challenge">06 Challenge</a></nav>
+  <nav class="exhibit-strip" aria-label="Exhibits"><ol role="list">
+    <li><a class="exhibit-strip-item" href="#experiment"><span class="exhibit-strip-num" aria-hidden="true">01</span> Experiment</a></li>
+    <li><a class="exhibit-strip-item" href="#encoding"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encode</a></li>
+    <li><a class="exhibit-strip-item" href="#solve"><span class="exhibit-strip-num" aria-hidden="true">03</span> Solve</a></li>
+    <li><a class="exhibit-strip-item" href="#evidence"><span class="exhibit-strip-num" aria-hidden="true">04</span> Verify</a></li>
+    <li><a class="exhibit-strip-item" href="#measure"><span class="exhibit-strip-num" aria-hidden="true">05</span> Measure</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol></nav>
   <section class="intro panel"><h2>What a SAT answer means</h2><p>A <strong>variable</strong> is one Boolean wire. A <strong>literal</strong> is a wire or its negation. A <strong>clause</strong> is an OR of literals; <strong>CNF</strong> is an AND of clauses. <strong>SAT</strong> means an assignment satisfies them all. <strong>UNSAT</strong> means no assignment does.</p><p class="scope">This is a teaching cipher with an 8-bit block and a 16-bit key. Exhaustive search is practical at this size. These results do not establish a practical attack on AES or another modern cipher.</p></section>
   <aside class="challenge panel" aria-labelledby="challenge-title"><span class="step">A SHORT PATH THROUGH THE LAB</span><h2 id="challenge-title">Can one message identify a key?</h2><ol>
     <li><strong>Count:</strong> With the four-round example and one observed pair, run the exhaustive scan. Is the original key the only fit?</li>
@@ -50,7 +57,6 @@ app.innerHTML = `
     <div class="controls"><label>Task <select id="benchmark-task"><option value="first">First matching key</option><option value="complete">Complete candidate set</option></select></label><button id="benchmark" type="button">Run five-trial benchmark</button></div><p id="benchmark-status" role="status">Run this explicitly when ready.</p><div id="benchmark-output"></div>
   </section>
   <section class="panel limits"><h2>What this does not claim</h2><p>A satisfying assignment fits the observed pairs. It may fail unseen pairs. Passing sampled unseen checks does not prove original-key identity. Even matching all 256 outputs can leave different master-key bits, as the one-round example shows.</p><p>This lab uses ordinary CNF and a real CDCL solver; it does not use native XOR reasoning, attack a modern cipher, or claim SAT always beats exhaustive search.</p><p>Source and build details are in the repository README and <a href="https://github.com/systemslibrarian/crypto-lab-sat-break/blob/main/docs/solver-build.md">solver provenance</a>.</p></section>
-  <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
 </main>`;
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string): T => {
@@ -422,11 +428,21 @@ byId('benchmark').addEventListener('click',()=>{void benchmark();});
 resetQuery('Ready. The formula contains only observed pairs.');
 trace();
 
-// The Challenge and the reading list stand outside <main>, after every exhibit, so the footer
-// moves out of <main> too and follows them as the page's last block.
-const footer = document.querySelector('main > .scripture-footer');
-const lastBlock = document.getElementById('further-reading') ?? document.getElementById('challenge');
-if (footer && lastBlock) lastBlock.after(footer);
+// The exhibit strip marks the part being read: a part is current once its top reaches the line just under the
+// sticky top bar. Above the first exhibit, where the strip itself is in view, the mark stays where it was.
+const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')];
+const stripTargets = stripLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const markCurrent = (): void => {
+  let current = -1;
+  stripTargets.forEach((target, i) => { if (target && target.getBoundingClientRect().top <= 100) current = i; });
+  if (current < 0) return;
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+markCurrent();
+window.addEventListener('scroll', markCurrent, { passive: true });
 
 const challenge = document.getElementById('challenge');
 if (challenge) {

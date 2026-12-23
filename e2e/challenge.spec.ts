@@ -73,12 +73,13 @@ test.describe('SAT Break Challenge in this lab', () => {
     expect(EXERCISES[0].control).not.toContain('sbox(mixed');
   });
 
-  test('the callout, the menu link, the panel, the reading list and the footer stand in order', async ({ page }) => {
+  test('the callout, the exhibit strip, the panel, the reading list, related demos and the footer stand in order', async ({ page }) => {
     await page.goto('./');
     await expect(page.locator('main .cl-hero + .challenge-callout')).toHaveCount(1);
-    await expect(page.locator('.chapter-nav a').last()).toHaveAttribute('href', '#challenge');
-    expect(await page.evaluate(() => [...document.body.children].map((node) => node.id || node.tagName.toLowerCase()).filter((name) => ['app', 'challenge', 'further-reading', 'footer'].includes(name))))
-      .toEqual(['app', 'challenge', 'further-reading', 'footer']);
+    await expect(page.locator('main .challenge-callout + nav.exhibit-strip')).toHaveCount(1);
+    await expect(page.locator('nav.exhibit-strip a.exhibit-strip-item').last()).toHaveAttribute('href', '#challenge');
+    expect(await page.evaluate(() => [...document.querySelector('.page-column')!.children].map((node) => node.id || (node.classList.contains('related-demos') ? 'related-demos' : node.tagName.toLowerCase()))))
+      .toEqual(['app', 'challenge', 'further-reading', 'related-demos', 'footer']);
     await expect(page.locator('footer.scripture-footer')).toHaveCount(1);
     await expect(page.locator('main footer')).toHaveCount(0);
     await expect(page.locator('#further-reading li')).toHaveCount(8);
